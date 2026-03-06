@@ -13,12 +13,13 @@ cmp.setup({
         ['<CR>'] = cmp.mapping.confirm({ select = true }), -- enter confirms
     },
 
-  sources = cmp.config.sources({
-        { name = 'nvim_lsp' },  -- LSP suggestions
-        { name = 'buffer' },    -- words from buffer
-        { name = 'path' },       -- file paths
-        { name = 'vsnip' },      -- snippet completions
-    })
+
+  sources = {
+    { name = 'nvim_lsp', group_index = 1 },
+    { name = 'vsnip', group_index = 1 },
+    { name = 'path', group_index = 1 },
+    { name = 'buffer', group_index = 2 },
+  },
 
 });
 
