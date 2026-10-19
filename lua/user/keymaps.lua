@@ -12,25 +12,30 @@ vim.g.maplocalleader = " "
 
 -- Default Nvim Keybindings
     map("n", "<leader>tt", ":tabnew<CR>", {noremap = true, silent = true})
-    map("n", "<leader>fe", ":e .<CR>", {noremap = true, silent = true})
+    map("n", "<leader>ew", "<cmd>set wrap!<CR>", {
+        noremap = true,
+        silent = true,
+        desc = "Toggle line wrapping",
+    })
+    map("n", "<leader>et", function()
+        vim.notify(vim.fn.expand("%:p"))
+    end, { desc = "Show current file path" })
+    map("n", "<leader>ey", function()
+        vim.fn.setreg("+", vim.fn.expand("%:p"))
+        vim.notify("Copied current file path")
+    end, { desc = "Yank current file path" })
+    map("n", "<leader>ec", "<cmd>set cursorline!<CR>", {
+        noremap = true,
+        silent = true,
+        desc = "Toggle cursorline",
+    })
 
     -- Moving tabs
     map("n", "<leader><Left>", ":tabprev<CR>", {noremap = true, silent = true})
     map("n", "<leader><Right>", ":tabnext<CR>", {noremap = true, silent = true})
 
-    -- Move between splits
-    map("t", "<C-h>", [[<C-\><C-n><C-w>h]])
-    map("t", "<C-j>", [[<C-\><C-n><C-w>j]])
-    map("t", "<C-k>", [[<C-\><C-n><C-w>k]])
-    map("t", "<C-l>", [[<C-\><C-n><C-w>l]])
-    
-    map("n", "<C-h>", "<C-w>h")
-    map("n", "<C-j>", "<C-w>j")
-    map("n", "<C-k>", "<C-w>k")
-    map("n", "<C-l>", "<C-w>l")
-
     -- Folding
-    vim.api.nvim_set_keymap('n', '<leader>z', 'za', { noremap = true, silent = true })
+    vim.api.nvim_set_keymap('n', '<leader>z', 'za', { noremap = true, silent = true, desc = 'Close fold' })
 
     -- Resize splits
     map("n", "<C-Up>", ":resize +2<CR>")
@@ -53,12 +58,17 @@ map('n', '<leader>1', ":Themery<CR>",{ desc = 'Open Themery Menu' })
 map('n', '<leader>`', ":Mason<CR>", { desc = "Opens Mason GUI"})
 map('n', '<leader>gD', "<cmd>lua vim.lsp.buf.declaration()<CR>", { desc = "Goes to declaration " })
 map('n', '<leader>gd', "<cmd>lua vim.lsp.buf.definition()<CR>", { desc = "Goes to definition " })
+map('n', '<leader>gt', "<cmd>lua vim.lsp.buf.type_definition()<CR>", { desc = "Goes to type definition" })
 map('n', '<leader>k', "<cmd>lua vim.lsp.buf.hover()<CR>", { desc = "Describes Term" })
 map('n', '<leader>d', "<cmd>lua vim.diagnostic.open_float()<CR>", { desc = "Shows Error" })
-map("n", "<leader>gI", "<cmd>lua vim.lsp.buf.implementation()<CR>", {desc = "Goes to implementation"})
+map('n', ']d', vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+map('n', '[d', vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
+map('n', '<leader>q', vim.diagnostic.setloclist, { desc = "List diagnostics" })
+map("n", "<leader>gi", "<cmd>lua vim.lsp.buf.implementation()<CR>", {desc = "Goes to implementation"})
 map("n", "<leader>gr", "<cmd>lua vim.lsp.buf.references()<CR>", {desc = "Goes to references"})
 
 -- Neotree Keymaps
+map('n', '<leader>ce', ':Neotree filesystem reveal left<CR>', {desc = "Opens Neo Tree"})
 map('n', '<leader>cc', ":Neotree close<CR>", {desc = "Closes Neo Tree"})
 
 -- Prettier
@@ -72,14 +82,14 @@ map("n", "<S-Tab>", ":tabprevious<CR>", { desc = "Previous tab" })
 
 -- Harpoon
 map("n", "<leader>a", function() harpoon:list():add() end, {desc = "Add page to harpoon list"});
-map("n", "<leader><up>", function() harpoon:list():next() end, {desc = "Go to next harpoon pin"});
-map("n", "<leader><down>", function() harpoon:list():prev() end ,{desc = "Go to previous harpoon pin"});
+map("n", "<leader>h<up>", function() harpoon:list():next() end, {desc = "Go to next harpoon pin"});
+map("n", "<leader>h<down>", function() harpoon:list():prev() end ,{desc = "Go to previous harpoon pin"});
 map("n", "<leader>hh", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, {desc = "Open Harpoon GUI"})
 
 -- Toggle Term
-map("n", "<leader>th", ":ToggleTerm direction=horizontal<CR>", { desc = "Horizontal Terminal" })
-map("n", "<leader>tv", ":ToggleTerm size=50 direction=vertical<CR>", { desc = "Vertical Terminal" })
-map("n", "<leader>tf", ":ToggleTerm direction=float<CR>", { desc = "Floating Terminal" })
+map("n", "<leader>Th", ":ToggleTerm direction=horizontal<CR>", { desc = "Horizontal Terminal" })
+map("n", "<leader>Tv", ":ToggleTerm size=50 direction=vertical<CR>", { desc = "Vertical Terminal" })
+map("n", "<leader>Tf", ":ToggleTerm direction=float<CR>", { desc = "Floating Terminal" })
 map("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 
 
@@ -88,4 +98,3 @@ map("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 map("n", "<leader>sl", ":lua require('persistence').load()<CR>", { noremap = true, silent = true })
 map("n", "<leader>sd", ":lua require('persistence').stop()<CR>", { noremap = true, silent = true }) 
 map("n", "<leader>ss", ":lua require('persistence').save()<CR>", { noremap = true, silent = true })
-

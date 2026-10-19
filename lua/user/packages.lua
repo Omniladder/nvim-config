@@ -93,10 +93,26 @@ local packages = {
 
   "prettier/vim-prettier",
 
+  -- Seamless navigation between Neovim splits and tmux panes
+  "christoomey/vim-tmux-navigator",
+
   {
     "folke/which-key.nvim",
     config = function()
-      require("which-key").setup()
+      local which_key = require("which-key")
+
+      which_key.setup()
+      which_key.add({
+        { "<leader>G", group = "Git Signs" },
+        { "<leader>c", group = "NeoTree" },
+        { "<leader>e", group = "Neovim" },
+        { "<leader>f", group = "Telescope" },
+        { "<leader>g", group = "Go To" },
+        { "<leader>h", group = "Harpoon" },
+        { "<leader>p", group = "Prettier" },
+        { "<leader>s", group = "Persistence" },
+        { "<leader>T", group = "Terminal" },
+      })
     end,
   },
 
@@ -133,7 +149,7 @@ local packages = {
   {
     "lewis6991/gitsigns.nvim",
     config = function()
-      require("gitsigns").setup()
+      require("user.gitsigns")
     end,
   },
 

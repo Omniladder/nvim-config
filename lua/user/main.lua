@@ -37,3 +37,8 @@ vim.o.foldlevelstart = 99
 -- Mouse support so others can use lol if need be
 vim.opt.mouse = "a"
 
+vim.opt.autoread = true
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+  command = "checktime",
+})
