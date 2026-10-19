@@ -1,5 +1,3 @@
--- File Dedicated too assigning each keymapping
-
 -- variables
 local telescope = require('telescope.builtin')
 local map = vim.keymap.set;
@@ -33,6 +31,19 @@ vim.g.maplocalleader = " "
     -- Moving tabs
     map("n", "<leader><Left>", ":tabprev<CR>", {noremap = true, silent = true})
     map("n", "<leader><Right>", ":tabnext<CR>", {noremap = true, silent = true})
+
+    -- Move between splits in terminal mode
+    map("t", "<C-h>", [[<C-\><C-n><C-w>h]])
+    map("t", "<C-j>", [[<C-\><C-n><C-w>j]])
+    map("t", "<C-k>", [[<C-\><C-n><C-w>k]])
+    map("t", "<C-l>", [[<C-\><C-n><C-w>l]])
+
+    -- Use tmux navigation in normal mode
+    vim.g.tmux_navigator_no_mappings = 1
+    vim.keymap.set("n", "<C-h>", "<cmd>TmuxNavigateLeft<CR>")
+    vim.keymap.set("n", "<C-j>", "<cmd>TmuxNavigateDown<CR>")
+    vim.keymap.set("n", "<C-k>", "<cmd>TmuxNavigateUp<CR>")
+    vim.keymap.set("n", "<C-l>", "<cmd>TmuxNavigateRight<CR>")
 
     -- Folding
     vim.api.nvim_set_keymap('n', '<leader>z', 'za', { noremap = true, silent = true, desc = 'Close fold' })
