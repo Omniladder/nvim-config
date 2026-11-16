@@ -109,3 +109,30 @@ map("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 map("n", "<leader>sl", ":lua require('persistence').load()<CR>", { noremap = true, silent = true })
 map("n", "<leader>sd", ":lua require('persistence').stop()<CR>", { noremap = true, silent = true }) 
 map("n", "<leader>ss", ":lua require('persistence').save()<CR>", { noremap = true, silent = true })
+
+-- Config reload
+local config_dir = vim.fn.stdpath("config")
+
+-- Re-source the current config file, or the whole config if not in one.
+local function source_config()
+    local file = vim.fn.expand("%:p")
+    if file:find(config_dir, 1, true) == 1 and file:match("%.lua$") then
+        vim.cmd("source " .. vim.fn.fnameescape(file))
+        vim.notify("Sourced " .. vim.fn.expand("%:t"))
+    else
+        vim.cmd("source " .. vim.fn.fnameescape(vim.env.MYVIMRC or vim.fn.stdpath("config") .. "/init.lua"))
+        vim.notify("Sourced init.lua")
+    end
+end
+
+map("n", "<leader>so", source_config, { desc = "Source current config file (or init.lua)" })
+
+-- Auto-source config files on save
+vim.api.nvim_create_autocmd("BufWritePost", {
+    group = vim.api.nvim_create_augroup("UserAutoSourceConfig", { clear = true }),
+    pattern = { config_dir .. "/*.lua", config_dir .. "/lua/**/*.lua" },
+    callback = function(args)
+        vim.cmd("source " .. vim.fn.fnameescape(args.file))
+        vim.notify("Auto-sourced " .. vim.fn.fnamemodify(args.file, ":t"))
+    end,
+})
